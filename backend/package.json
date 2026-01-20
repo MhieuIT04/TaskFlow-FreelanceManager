@@ -1,0 +1,28 @@
+{
+  "name": "freelance-manager-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "seed:users": "node seeder-users.js",
+    "seed:tasks": "node seeder-tasks.js",
+    "seed:all": "node seeder-users.js && node seeder-tasks.js",
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^7.0.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.12",
+    "socket.io": "^4.8.3",
+    "stripe": "^12.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}
