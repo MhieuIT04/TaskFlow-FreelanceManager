@@ -1,2 +1,6 @@
 /IMAGE_SUPPORT_GUIDE.md
 /STRIPE_SETUP_GUIDE.md
+
+node_modules/
+backend/node_modules/
+.env

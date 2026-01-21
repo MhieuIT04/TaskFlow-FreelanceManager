@@ -1,0 +1,341 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 262.1 83.3% 57.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 262.1 83.3% 57.8%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 263.4 70% 50.4%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 263.4 70% 50.4%;
+  }
+
+  html, body, #root {
+    @apply h-full;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  /* Icons - smaller sizes */
+  .icon-xs {
+    @apply w-3 h-3;
+  }
+  
+  .icon-sm {
+    @apply w-4 h-4;
+  }
+  
+  .icon-md {
+    @apply w-5 h-5;
+  }
+  
+  .icon-lg {
+    @apply w-6 h-6;
+  }
+
+  /* Mobile-specific utilities */
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+  
+  .select-none {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  
+  /* Line clamp utilities */
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+  
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl focus:ring-primary transform hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-secondary hover:bg-secondary/80 text-secondary-foreground border border-input shadow-sm hover:shadow-md focus:ring-ring;
+  }
+  
+  .btn-success {
+    @apply btn bg-green-600 hover:bg-green-700 text-white shadow-lg hover:shadow-xl focus:ring-green-500 transform hover:-translate-y-0.5;
+  }
+  
+  .btn-danger {
+    @apply btn bg-destructive hover:bg-destructive/90 text-destructive-foreground shadow-lg hover:shadow-xl focus:ring-destructive transform hover:-translate-y-0.5;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-accent text-accent-foreground focus:ring-ring;
+  }
+  
+  /* Mobile-optimized buttons */
+  @media (max-width: 768px) {
+    .btn {
+      @apply min-h-[44px] px-6 py-3 text-base;
+    }
+    
+    .btn-sm {
+      @apply min-h-[36px] px-4 py-2 text-sm;
+    }
+    
+    .btn-xs {
+      @apply min-h-[32px] px-3 py-1.5 text-xs;
+    }
+  }
+  
+  /* Form Elements */
+  .input-field {
+    @apply w-full px-4 py-3 bg-background border border-input rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200 shadow-sm hover:shadow-md touch-manipulation;
+  }
+  
+  .input-field:focus {
+    @apply shadow-lg;
+  }
+  
+  /* Mobile-optimized inputs */
+  @media (max-width: 768px) {
+    .input-field {
+      @apply min-h-[44px] px-4 py-3 text-base;
+    }
+  }
+  
+  /* Cards */
+  .card {
+    @apply bg-card rounded-2xl shadow-sm border border-border p-6 hover:shadow-md transition-all duration-200;
+  }
+  
+  .card-elevated {
+    @apply bg-card rounded-2xl shadow-lg border border-border p-6 hover:shadow-xl transition-all duration-300;
+  }
+  
+  .task-card {
+    @apply bg-card rounded-xl shadow-sm border border-border p-4 mb-3 cursor-move hover:shadow-lg transition-all duration-200 hover:-translate-y-1 group touch-manipulation select-none;
+  }
+  
+  /* Mobile task cards */
+  @media (max-width: 768px) {
+    .task-card {
+      @apply p-3 mb-2 hover:translate-y-0 active:scale-95;
+    }
+  }
+  
+  /* Navigation */
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground font-medium transition-colors duration-200 relative touch-manipulation;
+  }
+  
+  .nav-link:hover::after {
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary transform scale-x-100;
+    content: '';
+  }
+  
+  .nav-link::after {
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary transform scale-x-0 transition-transform duration-200;
+    content: '';
+  }
+  
+  /* Mobile navigation */
+  @media (max-width: 768px) {
+    .nav-link {
+      @apply py-3 px-4 block;
+    }
+  }
+  
+  /* Gradients */
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 100%);
+  }
+  
+  .gradient-bg-alt {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  }
+  
+  .gradient-bg-success {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  }
+  
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Mobile-specific animations */
+  @media (max-width: 768px) {
+    .animate-slide-up {
+      animation: slideUpMobile 0.3s ease-out;
+    }
+    
+    @keyframes slideUpMobile {
+      from { 
+        opacity: 0;
+        transform: translateY(100%);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+  
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .badge-pending {
+    @apply badge bg-yellow-100 text-yellow-800 border border-yellow-200;
+  }
+  
+  .badge-paid {
+    @apply badge bg-blue-100 text-blue-800 border border-blue-200;
+  }
+  
+  .badge-released {
+    @apply badge bg-green-100 text-green-800 border border-green-200;
+  }
+  
+  .badge-client {
+    @apply badge bg-purple-100 text-purple-800 border border-purple-200;
+  }
+  
+  .badge-freelancer {
+    @apply badge bg-indigo-100 text-indigo-800 border border-indigo-200;
+  }
+  
+  /* Drag and drop indicators */
+  .drag-handle {
+    @apply cursor-grab active:cursor-grabbing touch-manipulation;
+  }
+  
+  .drag-handle:active {
+    @apply scale-105;
+  }
+  
+  /* Mobile drag indicators */
+  @media (max-width: 768px) {
+    .drag-handle::after {
+      content: '';
+      @apply absolute inset-0 bg-primary/5 rounded-lg opacity-0 transition-opacity duration-200;
+    }
+    
+    .drag-handle:active::after {
+      @apply opacity-100;
+    }
+  }
+  
+  /* Scrollbar styling */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground)) transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground));
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--foreground));
+  }
+}

@@ -1,0 +1,1 @@
+Note: The `courseModel.js` file was superseded by the Freelance Manager project changes and has been removed from the codebase. If you need to restore it, check your Git history or backups.
